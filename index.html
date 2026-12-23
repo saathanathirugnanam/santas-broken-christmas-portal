@@ -1,0 +1,740 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Santa's Broken Christmas Portal</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <div class="snow-container" id="snowContainer"></div>
+
+<!-- NORTH POLE STARTUP SCREEN -->
+
+<div class="startup-screen" id="startupScreen">
+
+    <div class="startup-snow">❄</div>
+
+    <div class="startup-content">
+
+        <div class="startup-santa">🎅</div>
+
+        <p class="startup-label">NORTH POLE TECHNOLOGIES</p>
+
+        <h1>CHRISTMAS OS</h1>
+
+        <p id="startupMessage">
+            Waking up the elves...
+        </p>
+
+        <div class="startup-progress-track">
+            <div class="startup-progress" id="startupProgress"></div>
+        </div>
+
+        <p class="startup-percent" id="startupPercent">0%</p>
+
+        <p class="startup-footer">
+            PLEASE WAIT WHILE SANTA FIXES EVERYTHING.
+        </p>
+
+        <button id="skipStartup">SKIP INTRO →</button>
+
+    </div>
+
+</div>
+
+    <header class="navbar">
+
+        <a href="#home" class="logo">
+            <span class="logo-icon">🎅</span>
+            <span>Santa's Broken<br>Christmas Portal</span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#gifts">Gifts</a>
+            <a href="#office">Santa's Office</a>
+            <a href="#help">Christmas Help</a>
+        </nav>
+
+        <div class="nav-actions">
+            <button id="soundToggle" class="icon-btn" aria-label="Toggle sound">🔇</button>
+        </div>
+
+    </header>
+
+
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <div class="announcement">
+                    ✦ OFFICIAL NORTH POLE CHRISTMAS PORTAL ✦
+                </div>
+
+                <h1>
+                    SANTA'S
+                    <span>BROKEN</span>
+                    CHRISTMAS PORTAL
+                </h1>
+
+                <p class="tagline">
+                    Your Christmas. Our Problem.
+                </p>
+
+                <p class="hero-description">
+                    Santa has launched a new website to distribute
+                    Christmas gifts. Unfortunately, everything is
+                    malfunctioning.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <button class="claim-btn" id="claimBtn">
+                        🎁 CLAIM YOUR FREE CHRISTMAS GIFT
+                        <span>→</span>
+                    </button>
+
+                </div>
+
+                <p class="small-note">
+                    Warning: Patience may be required.
+                </p>
+
+            </div>
+
+
+            <div class="patience-card">
+
+                <h3>🎅 SANTA'S PATIENCE</h3>
+
+                <div class="meter-track">
+                    <div class="meter-fill" id="patienceFill"></div>
+                </div>
+
+                <h2 id="patienceValue">10%</h2>
+
+                <p id="patienceMessage">
+                    Santa is still calm... for now.
+                </p>
+
+                <div class="rage-level">
+                    CURRENT RAGE LEVEL:
+                    <strong id="rageLevel">LOW</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <section class="portal-section" id="gifts">
+
+            <div class="section-heading">
+                <span>🎄 THE NORTH POLE SYSTEM</span>
+                <h2>Everything is under control.</h2>
+                <p>Probably. Maybe. We don't know anymore.</p>
+            </div>
+
+            <div class="system-grid">
+
+                <div class="system-card">
+                    <span>🎁</span>
+                    <h3>Gift Department</h3>
+                    <p>Currently experiencing gift-related problems.</p>
+                    <button class="system-btn">OPEN DEPARTMENT</button>
+                </div>
+
+                <div class="system-card">
+                    <span>🧑‍🎄</span>
+                    <h3>Santa's Office</h3>
+                    <p>Santa is busy blaming the developers.</p>
+                    <button class="system-btn">CONTACT SANTA</button>
+                </div>
+
+                <div class="system-card">
+                    <span>🛠️</span>
+                    <h3>Technical Support</h3>
+                    <p>Our elves are working very slowly.</p>
+                    <button class="system-btn">GET HELP</button>
+                </div>
+
+            </div>
+
+        </section>
+
+
+<!-- NORTH POLE DESKTOP -->
+
+<section class="desktop-section" id="santaDesktop">
+
+    <div class="section-heading">
+        <span>💻 NORTH POLE TECHNOLOGY</span>
+        <h2>Santa's Desktop</h2>
+        <p>Everything is functioning perfectly. Probably.</p>
+    </div>
+
+    <div class="desktop-screen">
+
+        <div class="desktop-topbar">
+            <span>🎄 NORTH POLE OPERATING SYSTEM</span>
+            <span id="desktopClock">SYSTEM ONLINE</span>
+        </div>
+
+        <div class="desktop-icons">
+
+            <button class="desktop-icon" id="openDatabase">
+                <span>📁</span>
+                <p>Gift Database</p>
+            </button>
+
+            <button class="desktop-icon" id="openAntivirus">
+                <span>🛡️</span>
+                <p>North Pole Antivirus</p>
+            </button>
+
+            <button class="desktop-icon" id="openRecycle">
+                <span>🗑️</span>
+                <p>Recycle Bin</p>
+            </button>
+
+            <button class="desktop-icon" id="openSettings">
+                <span>⚙️</span>
+                <p>System Settings</p>
+            </button>
+
+            <button class="desktop-icon" id="openChristmas">
+                <span>🎄</span>
+                <p>Christmas.exe</p>
+            </button>
+
+        </div>
+
+        <div class="desktop-bottom">
+
+            <span>🎅 START</span>
+
+            <span>North Pole Server | 2026</span>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ANTIVIRUS WINDOW -->
+
+<div class="app-window" id="antivirusWindow">
+
+    <div class="app-titlebar">
+        🛡️ North Pole Antivirus
+
+        <button class="app-close" data-close="antivirusWindow">×</button>
+    </div>
+
+    <div class="app-content">
+
+        <div class="app-big-icon">🛡️</div>
+
+        <h2>North Pole Security</h2>
+
+        <p id="antivirusMessage">
+            Your Christmas system is completely safe.
+        </p>
+
+        <div class="scan-track">
+            <div id="scanProgress"></div>
+        </div>
+
+        <h3 id="scanPercentage">0%</h3>
+
+        <button id="startScan">START FULL SCAN</button>
+
+    </div>
+
+</div>
+
+
+<!-- GIFT DATABASE WINDOW -->
+
+<div class="app-window" id="databaseWindow">
+
+    <div class="app-titlebar">
+        🎁 Christmas Gift Database
+
+        <button class="app-close" data-close="databaseWindow">×</button>
+    </div>
+
+    <div class="app-content">
+
+        <div class="app-big-icon">📁</div>
+
+        <h2>Gift Database</h2>
+
+        <p>Searching for Santa's gift records...</p>
+
+        <div class="database-info">
+            <p>Gift records: 2,026</p>
+            <p>Available gifts: UNKNOWN</p>
+            <p>Santa's password: FORGOTTEN</p>
+            <p>Server status: UNSTABLE</p>
+        </div>
+
+        <button id="recoverDatabase">
+            RECOVER DATABASE
+        </button>
+
+        <p id="databaseMessage"></p>
+
+    </div>
+
+</div>
+
+
+<!-- RECYCLE BIN WINDOW -->
+
+<div class="app-window" id="recycleWindow">
+
+    <div class="app-titlebar">
+        🗑️ Recycle Bin
+
+        <button class="app-close" data-close="recycleWindow">×</button>
+    </div>
+
+    <div class="app-content">
+
+        <div class="app-big-icon">🗑️</div>
+
+        <h2>Deleted Christmas Files</h2>
+
+        <p>Look what Santa accidentally deleted.</p>
+
+        <div class="database-info">
+            <p>🎄 Christmas.spirit</p>
+            <p>🎁 Gift_distribution.exe</p>
+            <p>🦌 Rudolph_driver.dll</p>
+        </div>
+
+        <button id="restoreChristmas">
+            RESTORE CHRISTMAS
+        </button>
+
+        <p id="restoreMessage"></p>
+
+    </div>
+
+</div>
+
+
+<!-- SETTINGS WINDOW -->
+
+<div class="app-window" id="settingsWindow">
+
+    <div class="app-titlebar">
+        ⚙️ System Settings
+
+        <button class="app-close" data-close="settingsWindow">×</button>
+    </div>
+
+    <div class="app-content">
+
+        <div class="app-big-icon">⚙️</div>
+
+        <h2>Christmas Settings</h2>
+
+        <p>Current system configuration:</p>
+
+        <div class="database-info">
+            <p>Snowfall: TOO MUCH</p>
+            <p>Christmas spirit: 100%</p>
+            <p>Santa patience: LOW</p>
+            <p>Elf productivity: 2%</p>
+        </div>
+
+        <button id="fixSettings">FIX EVERYTHING</button>
+
+        <p id="settingsMessage"></p>
+
+    </div>
+
+</div>
+
+       
+<!-- MYSTERY CHRISTMAS GIFT ROOM -->
+
+<section class="gift-section" id="office">
+
+    <div class="section-heading">
+
+        <span>🎁 CLASSIFIED NORTH POLE MISSION</span>
+
+        <h2>The Mystery Gift Room</h2>
+
+        <p>
+            Santa has hidden your Christmas gift.
+            Find the correct box before he loses his patience.
+        </p>
+
+    </div>
+
+
+    <div class="gift-instructions">
+
+        <div class="mission-icon">🧑‍🎄</div>
+
+        <h3>Santa's Secret Instructions</h3>
+
+        <p>
+            Three mysterious presents are waiting.
+            Only ONE contains your actual Christmas surprise.
+        </p>
+
+        <p class="gift-hint">
+            HINT: Santa's favourite gift is NOT red.
+        </p>
+
+        <div class="attempt-counter">
+
+            Attempts remaining:
+            <strong id="attemptsLeft">3</strong>
+
+        </div>
+
+    </div>
+
+
+    <div class="mystery-gifts">
+
+        <button class="gift-box" data-gift="red">
+
+            <img class="gift-image"
+     src="assets/images/red-gift.png"
+     alt="Red Christmas gift">
+     
+
+            <h3>Gift No. 01</h3>
+
+            <p class="gift-clue">
+                This one looks suspiciously festive...
+            </p>
+
+            <span class="gift-status">SEALED</span>
+
+        </button>
+
+
+        <button class="gift-box" data-gift="green">
+
+            <img class="gift-image"
+     src="assets/images/green-gift.png"
+     alt="Green Christmas gift">
+
+            <h3>Gift No. 02</h3>
+
+            <p class="gift-clue">
+                Santa says this one is probably safe.
+            </p>
+
+            <span class="gift-status">SEALED</span>
+
+        </button>
+
+
+        <button class="gift-box" data-gift="gold">
+
+            <img class="gift-image"
+     src="assets/images/gold-gift.png"
+     alt="Golden Christmas gift">
+
+            <h3>Gift No. 03</h3>
+
+            <p class="gift-clue">
+                Something valuable is hiding inside...
+            </p>
+
+            <span class="gift-status">SEALED</span>
+
+        </button>
+
+    </div>
+
+
+    <div class="gift-feedback" id="giftFeedback">
+
+        🎅 Choose wisely. Santa is watching.
+
+    </div>
+
+
+    <!-- FINAL GIFT REVEAL -->
+
+    <div class="gift-reveal" id="giftReveal">
+
+        <div class="reveal-content">
+
+            <div class="celebration-icon">🎉🎁🎄</div>
+
+            <span>OFFICIAL NORTH POLE ANNOUNCEMENT</span>
+
+            <h2>YOU FOUND THE GIFT!</h2>
+
+<div class="visitor-name">
+
+    <label for="visitorName">
+        Santa wants to know your name!
+    </label>
+
+    <input
+        type="text"
+        id="visitorName"
+        placeholder="Enter your name..."
+        maxlength="25"
+    >
+
+</div>
+
+<h2 id="personalGreeting">
+    MERRY CHRISTMAS!
+</h2>
+
+            <p id="finalGiftMessage">
+                Congratulations! Santa is proud of you.
+            </p>
+
+            <div class="real-gift">🎁</div>
+
+            <h3 id="personalGreeting">MERRY CHRISTMAS!</h3>
+
+            <p>
+                You survived Santa's broken Christmas portal.
+            </p>
+
+            <button id="closeReveal">
+                CONTINUE CHRISTMAS →
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+    </main>
+
+
+    
+<footer id="help">
+
+    <p>🎄 Built with Christmas spirit and questionable programming.</p>
+
+    <p>© 2026 Santa's Broken Portal | North Pole Technologies</p>
+
+    <button id="viewRageReport" class="rage-report-btn">
+        📊 VIEW MY RAGE REPORT
+    </button>
+
+</footer>
+
+
+<!-- FINAL RAGE REPORT -->
+
+<div class="rage-report-modal" id="rageReportModal">
+
+    <div class="rage-report-card">
+
+        <div class="report-icon">🎅💢</div>
+
+        <span>OFFICIAL NORTH POLE DIAGNOSTICS</span>
+
+        <h2>YOUR RAGE REPORT</h2>
+
+        <div class="report-score" id="finalRageScore">
+            0
+        </div>
+
+        <p>FRUSTRATION POINTS</p>
+
+        <h3 id="rageRank">CHRISTMAS CALM</h3>
+
+        <p id="rageComment">
+            Santa is proud of your patience.
+        </p>
+
+        <button id="closeRageReport">
+            ESCAPE FROM SANTA →
+        </button>
+
+    </div>
+
+</div>
+
+<!-- SECRET SANTA MODE -->
+
+<div class="secret-santa-modal" id="secretSantaModal">
+
+    <div class="secret-santa-card">
+
+        <div class="secret-santa-icon">🎅</div>
+
+        <span>CLASSIFIED NORTH POLE ACCESS</span>
+
+        <h2>YOU FOUND THE SECRET!</h2>
+
+        <p>
+            Santa has a special challenge for you.
+        </p>
+
+        <div class="secret-challenge">
+
+            <h3>THE SECRET PASSWORD</h3>
+
+            <p>
+                What does Santa say on Christmas morning?
+            </p>
+
+            <input
+                type="text"
+                id="secretPassword"
+                placeholder="Enter the secret password..."
+                autocomplete="off"
+            >
+
+            <button id="submitSecret">
+                UNLOCK SECRET MODE
+            </button>
+
+            <p id="secretResult"></p>
+
+        </div>
+
+        <button id="closeSecretSanta" class="secret-close">
+            CLOSE SECRET MODE
+        </button>
+
+    </div>
+
+</div>
+
+
+
+    <!-- Cookie popup -->
+
+    <div class="cookie-popup" id="cookiePopup">
+
+        <button class="close-cookie" id="closeCookie">×</button>
+
+        <div class="cookie-icon">🍪</div>
+
+        <h3>Wait! Before you leave...</h3>
+
+        <p>
+            Santa really likes cookies.
+            Do you allow us to steal yours?
+        </p>
+
+        <div class="cookie-buttons">
+            <button id="acceptOne">ACCEPT ALL</button>
+            <button id="acceptTwo">ACCEPT ALL</button>
+            <button id="maybeLater">MAYBE LATER</button>
+        </div>
+
+    </div>
+
+<!-- NORTH POLE SURPRISE NOTIFICATION -->
+
+<div class="north-pole-toast" id="northPoleToast">
+
+    <div class="toast-header">
+        <span>🎅 NORTH POLE ALERT</span>
+
+        <button id="closeToast">×</button>
+    </div>
+
+    <p id="toastMessage">
+        An elf has reported a technical issue.
+    </p>
+
+</div>
+
+<!-- SANTA'S BROKEN COMPUTER -->
+
+<div class="computer-window" id="computerWindow">
+
+    <div class="window-titlebar" id="windowTitlebar">
+
+        <span>🎄 Christmas.exe - System Error</span>
+
+        <button id="closeComputer">×</button>
+
+    </div>
+
+    <div class="window-content">
+
+        <div class="error-icon">⚠️</div>
+
+        <h2>Christmas.exe has stopped working!</h2>
+
+        <p id="computerMessage">
+            Santa's computer encountered an unexpected problem.
+        </p>
+
+        <div class="error-details">
+            Error code: XMAS_404<br>
+            Location: North Pole Server<br>
+            Status: NOT RESPONDING
+        </div>
+
+        <div class="window-buttons">
+
+            <button id="restartComputer">RESTART NOW</button>
+
+            <button id="ignoreError">IGNORE</button>
+
+        </div>
+
+    </div>
+
+</div>
+
+    <!-- Loading popup -->
+
+    <div class="modal-overlay" id="loadingModal">
+
+        <div class="loading-card">
+
+            <div class="loading-icon">🎅</div>
+
+            <h2>Contacting Santa...</h2>
+
+            <p id="loadingMessage">Checking gift availability...</p>
+
+            <div class="loading-track">
+                <div class="loading-progress" id="loadingProgress"></div>
+            </div>
+
+            <h3 id="loadingPercentage">0%</h3>
+
+        </div>
+
+    </div>
+
+
+    <script src="js/interactions.js"></script>
+    <script src="js/main.js"></script>
+
+</body>
+</html>
