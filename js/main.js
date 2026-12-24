@@ -167,79 +167,69 @@ document.querySelectorAll(".system-btn").forEach((button) => {
 
 
 
-// CHRISTMAS SOUND SYSTEM
+
+/* =================================
+   SANTA'S CHRISTMAS SOUND SYSTEM
+================================= */
+
+const christmasMusic = new Audio(
+    "assets/sounds/christmas-bg.mp3"
+);
+
+christmasMusic.loop = true;
+christmasMusic.volume = 0.22;
+
+const soundEffects = {
+    error: "assets/sounds/error.mp3",
+    gift: "assets/sounds/gift-open.mp3",
+    secret: "assets/sounds/secret-unlock.mp3",
+    celebration: "assets/sounds/celebration.mp3"
+};
 
 let soundEnabled = false;
-let audioContext = null;
 
 const soundButton =
     document.getElementById("soundToggle");
 
-soundButton.addEventListener("click", () => {
+function playSound(name) {
+
+    if (!soundEnabled || !soundEffects[name]) return;
+
+    const audio = new Audio(soundEffects[name]);
+
+    audio.volume = 0.65;
+
+    audio.play().catch(error => {
+        console.log("Sound playback unavailable:", error);
+    });
+
+}
+
+soundButton.addEventListener("click", async () => {
 
     soundEnabled = !soundEnabled;
 
     soundButton.textContent =
         soundEnabled ? "🔊" : "🔇";
 
-    if (soundEnabled && !audioContext) {
+    if (soundEnabled) {
 
-        const AudioContextClass =
-            window.AudioContext || window.webkitAudioContext;
-
-        if (AudioContextClass) {
-            audioContext = new AudioContextClass();
+        try {
+            await christmasMusic.play();
+        } catch (error) {
+            soundEnabled = false;
+            soundButton.textContent = "🔇";
+            console.log("Music could not start:", error);
         }
 
-    }
+    } else {
 
-    if (soundEnabled && audioContext &&
-        audioContext.state === "suspended") {
-
-        audioContext.resume();
+        christmasMusic.pause();
 
     }
 
 });
 
-function playChristmasChime() {
-
-    if (!soundEnabled || !audioContext) return;
-
-    const notes = [523.25, 659.25, 783.99];
-
-    notes.forEach((frequency, index) => {
-
-        const oscillator = audioContext.createOscillator();
-
-        const gain = audioContext.createGain();
-
-        oscillator.frequency.value = frequency;
-        oscillator.type = "sine";
-
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
-
-        const start = audioContext.currentTime + index * 0.13;
-
-        gain.gain.setValueAtTime(0.001, start);
-
-        gain.gain.exponentialRampToValueAtTime(
-            0.12,
-            start + 0.03
-        );
-
-        gain.gain.exponentialRampToValueAtTime(
-            0.001,
-            start + 0.35
-        );
-
-        oscillator.start(start);
-        oscillator.stop(start + 0.4);
-
-    });
-
-}
 
 // RANDOM NORTH POLE NOTIFICATIONS
 

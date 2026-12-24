@@ -1,0 +1,373 @@
+
+/* =====================================
+   NAUGHTY ELF - DARK CHRISTMAS WORKSHOP
+===================================== */
+
+.naughty-elf-section {
+    display: none;
+    position: relative;
+    padding: 70px 25px;
+    margin: 40px auto;
+    max-width: 1200px;
+    overflow: hidden;
+    text-align: center;
+    color: #f5e8c5;
+    background:
+        radial-gradient(circle at top, #244832, transparent 55%),
+        linear-gradient(135deg, #071b12, #102d1e, #06150e);
+    border: 1px solid #b99543;
+    border-radius: 20px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.45);
+}
+
+.elf-intro {
+    max-width: 700px;
+    margin: auto;
+}
+
+.elf-label {
+    color: #d5b45c;
+    letter-spacing: 4px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.elf-intro h2 {
+    color: #e8c978;
+    font-size: clamp(32px, 5vw, 55px);
+    margin: 20px 0;
+    text-shadow: 0 0 15px rgba(218, 175, 75, 0.35);
+}
+
+.elf-intro p {
+    line-height: 1.8;
+}
+
+.elf-start-btn,
+#elfRestartBtn {
+    background: linear-gradient(135deg, #a32929, #701919);
+    color: white;
+    border: 1px solid #d6b35e;
+    border-radius: 30px;
+    padding: 15px 35px;
+    margin-top: 25px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.elf-start-btn:hover,
+#elfRestartBtn:hover {
+    transform: scale(1.06);
+    box-shadow: 0 0 20px rgba(214, 179, 94, 0.4);
+}
+
+.elf-game-stats {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+    color: #e8c978;
+    font-weight: bold;
+}
+
+#elfInstruction {
+    color: #f5e8c5;
+    margin: 25px 0;
+}
+
+#elfPlayground {
+    position: relative;
+    width: 100%;
+    max-width: 850px;
+    height: 380px;
+    margin: 25px auto;
+    overflow: hidden;
+    border: 2px solid #b99543;
+    border-radius: 15px;
+    background:
+        radial-gradient(circle at center, rgba(40, 91, 57, 0.5), transparent 65%),
+        linear-gradient(135deg, #142c20, #07150e);
+    box-shadow: inset 0 0 35px rgba(0, 0, 0, 0.6);
+}
+
+#naughtyElfTarget {
+    position: absolute;
+    top: 45%;
+    left: 45%;
+    font-size: 48px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: top 0.15s, left 0.15s;
+    user-select: none;
+}
+
+#elfMessage {
+    color: #d9bd72;
+    font-style: italic;
+}
+
+.elf-progress-track {
+    max-width: 500px;
+    height: 12px;
+    margin: 25px auto;
+    background: #263b2e;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+#elfProgress {
+    width: 0%;
+    height: 100%;
+    background: linear-gradient(90deg, #a32929, #e5c46c);
+    transition: width 0.3s;
+}
+
+#elfGameResult {
+    padding: 35px 10px;
+}
+
+#elfResultTitle {
+    color: #e8c978;
+    font-size: 35px;
+}
+
+#elfResultMessage {
+    line-height: 1.8;
+}
+
+@media (max-width: 600px) {
+    .naughty-elf-section {
+        padding: 40px 15px;
+    }
+
+    #elfPlayground {
+        height: 320px;
+    }
+
+    .elf-game-stats {
+        gap: 12px;
+        font-size: 13px;
+    }
+}
+#elfFakeWin {
+    display: none;
+    background: linear-gradient(135deg, #d6b35e, #987020);
+    color: #17251d;
+    border: 2px solid #f5d98a;
+    padding: 14px 25px;
+    border-radius: 30px;
+    font-weight: bold;
+    cursor: pointer;
+    margin: 15px auto;
+}
+
+#elfFakeWin:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #d6b35e;
+}
+
+/* NAUGHTY ELF VISIBILITY FIX */
+
+#elfPlayground {
+    position: relative;
+    min-height: 380px;
+    overflow: hidden;
+}
+
+#naughtyElfTarget {
+    position: absolute !important;
+    display: block;
+    z-index: 20;
+    width: 65px;
+    height: 65px;
+    font-size: 48px;
+    padding: 0;
+    line-height: 1;
+    text-align: center;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    visibility: visible;
+}
+
+.fake-elf {
+    position: absolute;
+    z-index: 15;
+    width: 60px;
+    height: 60px;
+    padding: 0;
+    line-height: 1;
+}
+
+/* NAUGHTY ELF RAGE ANIMATIONS */
+
+.elf-shake {
+    animation: elfRageShake 0.35s ease;
+}
+
+@keyframes elfRageShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-6px); }
+    80% { transform: translateX(6px); }
+}
+
+#naughtyElfTarget {
+    filter: drop-shadow(0 0 12px rgba(220, 180, 80, 0.7));
+}
+
+.fake-elf {
+    filter: drop-shadow(0 0 8px rgba(190, 50, 50, 0.6));
+    transition: transform 0.2s;
+}
+
+.fake-elf:hover {
+    transform: scale(1.2);
+}
+#elfGameResult {
+    background: rgba(5, 25, 15, 0.7);
+    border: 1px solid #b99543;
+    border-radius: 18px;
+    margin-top: 25px;
+    animation: elfResultAppear 0.6s ease;
+}
+
+@keyframes elfResultAppear {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#elfResultTitle {
+    text-shadow: 0 0 15px rgba(218, 175, 75, 0.5);
+}
+
+/* ===== FINAL CHRISTMAS PRIZE ANIMATION ===== */
+
+.prize-reveal {
+    text-align: center;
+    padding: 25px 10px;
+    overflow: visible;
+    animation: prizeAppear 0.8s ease both;
+}
+
+.prize-gift {
+    position: relative;
+    width: 150px;
+    height: 125px;
+    margin: 40px auto 25px;
+    animation: giftShake 0.7s ease-in-out 2;
+}
+
+.prize-gift-body {
+    position: absolute;
+    bottom: 0;
+    left: 10px;
+    width: 130px;
+    height: 75px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #ffe477, #c58a08);
+    border: 3px solid #fff0a0;
+    border-radius: 7px;
+    box-shadow: 0 0 25px #e8b832;
+}
+
+.prize-gift-ribbon {
+    position: absolute;
+    top: 0;
+    left: 50px;
+    width: 25px;
+    height: 100%;
+    background: #c62828;
+}
+
+.prize-gift-lid {
+    position: absolute;
+    z-index: 3;
+    top: 35px;
+    left: 2px;
+    width: 146px;
+    height: 25px;
+    box-sizing: border-box;
+    background: linear-gradient(135deg, #ffe66d, #d89000);
+    border: 3px solid #fff0a0;
+    border-radius: 6px;
+    transform-origin: left center;
+    animation: lidOpen 1s ease-in-out 1.5s forwards;
+}
+
+.prize-gift-bow {
+    position: absolute;
+    z-index: 4;
+    top: 8px;
+    left: 52px;
+    width: 45px;
+    height: 25px;
+    border: 8px solid #c62828;
+    border-radius: 50%;
+}
+
+.prize-name {
+    position: relative;
+    font-size: 27px;
+    font-weight: bold;
+    color: #ffd700;
+    margin: 25px 0;
+    opacity: 0;
+    animation: prizeReveal 1s ease-out 2.7s forwards;
+}
+
+.prize-confetti {
+    font-size: 28px;
+    animation: confettiPop 0.8s infinite alternate;
+}
+
+@keyframes giftShake {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(-7deg); }
+    75% { transform: rotate(7deg); }
+}
+
+@keyframes lidOpen {
+    to {
+        transform: translate(35px, -65px) rotate(-35deg);
+    }
+}
+
+@keyframes prizeAppear {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes prizeGlow {
+    from { text-shadow: 0 0 5px gold; }
+    to { text-shadow: 0 0 25px gold, 0 0 40px orange; }
+}
+
+@keyframes confettiPop {
+    from { transform: translateY(0); }
+    to { transform: translateY(-12px); }
+}
+@keyframes prizeReveal {
+    0% {
+        opacity: 0;
+        transform: translateY(25px) scale(0.7);
+        text-shadow: 0 0 0 transparent;
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        text-shadow: 0 0 25px gold, 0 0 40px orange;
+    }
+}

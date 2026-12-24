@@ -508,7 +508,8 @@ giftBoxes.forEach(box => {
         if (selectedGift === "gold") {
 
             giftFound = true;
-            playChristmasChime();
+            playSound("gift");
+            
 
             box.classList.add("correct");
 
@@ -527,6 +528,7 @@ giftBoxes.forEach(box => {
     giftReveal.classList.add("show");
 
     launchChristmasConfetti();
+    playSound("celebration");
 
 }, 1000);
         }
@@ -536,6 +538,7 @@ giftBoxes.forEach(box => {
         else {
 
             attempts--;
+            playSound("error");
 
             attemptsDisplay.textContent = attempts;
 
@@ -578,8 +581,16 @@ document.getElementById("closeReveal")
 
     giftReveal.classList.remove("show");
 
-    document.getElementById("santaDesktop")
-        .scrollIntoView({ behavior: "smooth" });
+    // UNLOCK NAUGHTY ELF CHALLENGE
+const naughtyElfSection =
+    document.getElementById("naughtyElf");
+
+naughtyElfSection.style.display = "block";
+
+naughtyElfSection.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+});
 
 });
 
@@ -744,13 +755,25 @@ const rageReportModal =
 document.getElementById("viewRageReport")
 .addEventListener("click", () => {
 
-    document.getElementById("finalRageScore")
-        .textContent = ragePoints;
+    // ADD NAUGHTY ELF SCORE TO THE FINAL RAGE REPORT
+const elfResult = window.naughtyElfResult;
+
+let finalCombinedScore = ragePoints;
+
+if (elfResult) {
+    finalCombinedScore = Math.min(
+        200,
+        ragePoints + elfResult.rageScore
+    );
+}
+
+document.getElementById("finalRageScore")
+    .textContent = finalCombinedScore;
 
     let rank;
     let comment;
 
-    if (ragePoints < 30) {
+    if (finalCombinedScore < 30) {
 
         rank = "CHRISTMAS CALM";
 
@@ -759,7 +782,7 @@ document.getElementById("viewRageReport")
 
     }
 
-    else if (ragePoints < 80) {
+    else if (finalCombinedScore < 80) {
 
         rank = "MILDLY IRRITATED";
 
@@ -768,7 +791,7 @@ document.getElementById("viewRageReport")
 
     }
 
-    else if (ragePoints < 150) {
+    else if (finalCombinedScore < 150) {
 
         rank = "NORTH POLE MENACE";
 
@@ -952,6 +975,7 @@ document.addEventListener("keydown", (event) => {
         secretSantaUnlocked = true;
 
         secretSantaModal.classList.add("show");
+        playSound("secret");
 
         if (typeof addRagePoints === "function") {
             addRagePoints(25);

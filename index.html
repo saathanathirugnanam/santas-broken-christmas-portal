@@ -13,6 +13,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/naughty-elf.css">
 </head>
 
 <body>
@@ -530,10 +531,65 @@
 
     </div>
 
+
 </section>
 
+<!-- NAUGHTY ELF MINI GAME -->
+<section class="naughty-elf-section" id="naughtyElf" style="display: none;">
 
-    </main>
+    <div class="elf-intro">
+        <p class="elf-label">NORTH POLE SECURITY ALERT</p>
+
+        <h2>THE NAUGHTY ELF</h2>
+
+        <p>
+            You found your Christmas gift...
+            but now you must catch Santa's troublemaker!
+        </p>
+
+        <button id="startElfGame" class="elf-start-btn">
+            START THE CHALLENGE
+        </button>
+    </div>
+
+    <div id="elfGameArea" style="display: none;">
+
+        <div class="elf-game-stats">
+            <span>ROUND: <strong id="elfRound">1/5</strong></span>
+            <span>LIVES: <strong id="elfLives">❤️❤️❤️</strong></span>
+            <span>TIME: <strong id="elfTimer">30</strong></span>
+        </div>
+
+        <h3 id="elfInstruction">Catch the naughty elf!</h3>
+
+        <div id="elfPlayground">
+            <button id="naughtyElfTarget" aria-label="Catch the elf">
+                🧝
+            </button>
+        </div>
+
+        <p id="elfMessage">Santa is watching you...</p>
+        <button id="elfFakeWin" style="display:none;">
+    🎁 CLAIM YOUR PRIZE
+</button>
+
+        <div class="elf-progress-track">
+            <div id="elfProgress"></div>
+        </div>
+
+    </div>
+
+    <div id="elfGameResult" style="display: none;">
+        <h2 id="elfResultTitle">ELF CAPTURED!</h2>
+        <p id="elfResultMessage"></p>
+        <button id="elfRestartBtn">PLAY AGAIN</button>
+    </div>
+
+</section>
+<!-- END NAUGHTY ELF MINI GAME -->
+
+</main>
+
 
 
     
@@ -734,7 +790,8 @@
 
 
     <script src="js/interactions.js"></script>
-    <script src="js/main.js"></script>
+<script src="js/main.js"></script>
+<script src="js/naughty-elf.js"></script>
 
 </body>
 </html>

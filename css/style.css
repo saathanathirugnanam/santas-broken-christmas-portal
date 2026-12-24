@@ -1997,3 +1997,54 @@ footer {
     background: transparent;
     color: #e5bd70;
 }
+
+/* ===== MYSTERY GIFT BOX DISPLAY FIX ===== */
+
+.mystery-gifts {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 32px !important;
+    width: 100%;
+    max-width: 1100px;
+    margin: 50px auto;
+    align-items: stretch;
+    justify-content: center;
+}
+
+.mystery-gifts > button.gift-box {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    width: 100% !important;
+    min-width: 0;
+    min-height: 450px;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative;
+}
+
+.mystery-gifts .gift-image {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 210px;
+    height: 210px;
+    max-width: 100%;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+.mystery-gifts .gift-box h3,
+.mystery-gifts .gift-box p,
+.mystery-gifts .gift-box .gift-status {
+    display: block;
+    visibility: visible;
+}
+
+@media (max-width: 650px) {
+    .mystery-gifts {
+        grid-template-columns: 1fr !important;
+        max-width: 350px;
+    }
+}
